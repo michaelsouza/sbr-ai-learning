@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lição 0001 - Como Avaliar um Repositório de Skills</title>
+  <style>
+    :root { --ink:#172026; --muted:#5d6b73; --paper:#fffdf7; --line:#d9d2bd; --accent:#0f766e; --warn:#92400e; }
+    body { margin: 0; background: #ebe6d8; color: var(--ink); font: 16px/1.6 system-ui, -apple-system, Segoe UI, sans-serif; }
+    main { max-width: 880px; margin: 0 auto; padding: 44px 22px 70px; }
+    article { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 34px; box-shadow: 0 18px 45px rgba(50,43,25,.08); }
+    h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.05; margin: 0 0 12px; letter-spacing: -.03em; }
+    h2 { margin: 34px 0 10px; font-size: 22px; }
+    p { margin: 10px 0; }
+    a { color: #075985; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    code { background: #eee8d7; padding: 2px 5px; border-radius: 5px; }
+    pre { background: #172026; color: #e7f5ef; padding: 16px; overflow: auto; border-radius: 13px; }
+    .meta { color: var(--muted); font-size: 14px; }
+    .rule { display: grid; grid-template-columns: 130px 1fr; gap: 14px; border-top: 1px solid var(--line); padding-top: 14px; margin-top: 14px; }
+    .tag { color: var(--accent); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
+    .warn { border-left: 4px solid var(--warn); padding: 12px 16px; background: #fff7ed; }
+    .quiz { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: #fbf7ec; }
+    button { margin: 6px 6px 0 0; border: 1px solid #0f766e; background: white; color: #0f766e; border-radius: 999px; padding: 8px 12px; cursor: pointer; }
+    button:hover { background: #e6fffb; }
+    #feedback { font-weight: 700; margin-top: 10px; }
+    @media (max-width: 640px) { article { padding: 22px; } .rule { grid-template-columns: 1fr; gap: 2px; } }
+    @media print { body { background: white; } main { padding: 0; } article { box-shadow: none; border: none; } button { display: none; } }
+  </style>
+</head>
+<body>
+<main>
+<article>
+  <p class="meta">Lição 0001 · Repositórios de Agent Skills · 10 minutos</p>
+  <h1>Como avaliar um repositório de skills antes de confiar nele</h1>
+  <p>O ganho desta lição: você vai saber separar <strong>padrão</strong>, <strong>cliente</strong>, <strong>repositório</strong> e <strong>marketplace</strong>. Essa separação evita instalar código de terceiros só porque ele aparece em um diretório bonito.</p>
+
+  <h2>O modelo mental correto</h2>
+  <div class="rule"><div class="tag">Padrão</div><div><code>agentskills.io</code> define o formato: uma pasta com <code>SKILL.md</code>, metadados e instruções. Scripts, referências e assets são opcionais.</div></div>
+  <div class="rule"><div class="tag">Cliente</div><div>Claude Code, Codex, OpenCode e outros clientes decidem onde procurar skills, como invocar e quais extensões próprias suportar.</div></div>
+  <div class="rule"><div class="tag">Repositório</div><div>Um GitHub repo como <code>anthropics/skills</code> guarda exemplos ou skills reais. Ele precisa ser lido como código de terceiros.</div></div>
+  <div class="rule"><div class="tag">Marketplace</div><div>Diretórios como <code>skills.sh</code> ou registries como <code>OpenAgentSkill</code> ajudam a descobrir skills, mas não tornam uma skill segura automaticamente.</div></div>
+
+  <h2>Correção do material inicial</h2>
+  <p>A parte sobre <code>SKILL.md</code>, frontmatter YAML, instruções no corpo e carregamento progressivo está alinhada com as fontes primárias.</p>
+  <p class="warn">A parte sobre “hubs consolidados” deve ser tratada com cautela. <code>agentskills.io</code> e as docs de Claude Code/Codex são fontes primárias. <code>skills.sh</code> e <code>OpenAgentSkill</code> são úteis como diretórios/registries. Outras listas ou marketplaces precisam de verificação antes de virarem recomendação.</p>
+
+  <h2>Checklist de 5 minutos</h2>
+  <ol>
+    <li>Abra o <code>SKILL.md</code> e leia <code>name</code> e <code>description</code>. A descrição diz claramente quando usar e quando não usar?</li>
+    <li>Leia o corpo inteiro. A skill pede permissões amplas, comandos de shell, rede ou acesso a segredos?</li>
+    <li>Procure <code>scripts/</code>. Se houver script, trate como software de terceiros: leia antes de executar.</li>
+    <li>Confira compatibilidade. A skill foi escrita para seu cliente ou depende de campos específicos de Claude Code, Codex etc.?</li>
+    <li>Confira sinais externos: licença, autor, commits recentes, issues, stars e histórico de manutenção.</li>
+  </ol>
+
+  <h2>Exemplo mínimo</h2>
+  <p>Uma skill portável começa simples:</p>
+  <pre><code>---
+name: review-pr
+description: Review pull requests for correctness, tests, security risks, and maintainability. Use when asked to review a PR or diff.
+---
+
+Read the diff first. Prioritize bugs, regressions, security risks, and missing tests.
+Return findings before summaries.</code></pre>
+  <p>Campos extras podem ser úteis, mas reduzem portabilidade se só um cliente os entende.</p>
+
+  <h2>Mini-prática</h2>
+  <div class="quiz">
+    <p><strong>Pergunta:</strong> Você encontrou uma skill com <code>allowed-tools: Bash(curl *) Bash(sh *)</code> e um script não lido em <code>scripts/install.sh</code>. Qual é a próxima ação correta?</p>
+    <button onclick="answer(false)">Instalar direto</button>
+    <button onclick="answer(true)">Auditar primeiro</button>
+    <button onclick="answer(false)">Ignorar licença</button>
+    <p id="feedback"></p>
+  </div>
+
+  <h2>Fonte primária recomendada</h2>
+  <p>Leia primeiro a <a href="https://agentskills.io/specification">Agent Skills Specification</a>. Depois compare com <a href="https://docs.anthropic.com/en/docs/claude-code/skills">Claude Code Skills</a> e <a href="https://developers.openai.com/codex/skills">Codex Skills</a> para perceber o que é padrão e o que é implementação.</p>
+
+  <h2>Referência rápida</h2>
+  <p>Use o <a href="../reference/0001-mapa-do-ecossistema.html">Mapa do Ecossistema de Agent Skills</a> quando estiver avaliando um repositório.</p>
+  <p class="meta">Se algo ficar ambíguo, pergunte ao agente: “isso é parte do padrão ou extensão de cliente?”</p>
+</article>
+</main>
+<script>
+  function answer(ok) {
+    const el = document.getElementById('feedback');
+    el.textContent = ok ? 'Correto: leia o SKILL.md e os scripts antes de permitir shell/rede.' : 'Ainda nao: marketplace e metadata nao substituem auditoria de comandos e scripts.';
+    el.style.color = ok ? '#0f766e' : '#92400e';
+  }
+</script>
+</body>
+</html>

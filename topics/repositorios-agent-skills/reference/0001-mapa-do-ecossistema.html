@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapa do Ecossistema de Agent Skills</title>
+  <style>
+    body { margin: 0; font: 16px/1.55 Georgia, serif; color: #1f2933; background: #f8f6f0; }
+    main { max-width: 900px; margin: 0 auto; padding: 48px 24px; }
+    h1 { font: 700 34px/1.1 system-ui, sans-serif; margin: 0 0 8px; }
+    h2 { font: 700 21px/1.2 system-ui, sans-serif; margin-top: 32px; border-top: 1px solid #d8d0bd; padding-top: 18px; }
+    code { background: #eee7d6; padding: 1px 5px; border-radius: 4px; }
+    .lede { font-size: 19px; color: #4b5563; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .card { background: #fffdfa; border: 1px solid #ded7c7; border-radius: 14px; padding: 16px; }
+    .label { display: inline-block; font: 700 12px system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #6b5b2e; }
+    ul { padding-left: 22px; }
+    a { color: #075985; }
+    @media print { body { background: white; } main { padding: 0; } .card { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Mapa do Ecossistema de Agent Skills</h1>
+  <p class="lede">Use este mapa para separar o padrão aberto, as implementações de cada cliente, os repositórios de exemplo e os diretórios/marketplaces.</p>
+
+  <h2>1. O padrão</h2>
+  <div class="card">
+    <span class="label">Agent Skills</span>
+    <p>Uma skill é uma pasta com um <code>SKILL.md</code>. O arquivo tem frontmatter YAML com <code>name</code> e <code>description</code>, seguido de instruções em Markdown. Pastas como <code>scripts/</code>, <code>references/</code> e <code>assets/</code> são opcionais.</p>
+    <p>Fonte primária: <a href="https://agentskills.io/specification">Agent Skills Specification</a>.</p>
+  </div>
+
+  <h2>2. As implementações</h2>
+  <div class="grid">
+    <section class="card">
+      <span class="label">Claude Code</span>
+      <p>Usa o padrão, mas adiciona recursos próprios: locais como <code>.claude/skills</code>, controle de invocação, execução em subagente e injeção dinâmica de contexto.</p>
+    </section>
+    <section class="card">
+      <span class="label">Codex</span>
+      <p>Usa o padrão em <code>.agents/skills</code>, <code>~/.agents/skills</code> e outros escopos. Plugins são a unidade recomendada para distribuição ampla.</p>
+    </section>
+    <section class="card">
+      <span class="label">Outros clientes</span>
+      <p>Podem reconhecer o formato, mas cada um define onde procurar skills, como invocar e quais campos extras respeitar. Confirme na documentação do cliente.</p>
+    </section>
+  </div>
+
+  <h2>3. Repositórios e diretórios</h2>
+  <ul>
+    <li><strong>anthropics/skills:</strong> referência e exemplos. Bom para estudar padrões, não para instalar sem teste.</li>
+    <li><strong>skills.sh:</strong> diretório de descoberta. Bom para encontrar skills populares e repositórios de origem.</li>
+    <li><strong>OpenAgentSkill:</strong> registry com recomendações, rankings, sinais de confiança e planos de instalação.</li>
+    <li><strong>Awesome lists:</strong> úteis para exploração, mas normalmente não substituem auditoria técnica.</li>
+  </ul>
+
+  <h2>4. Checklist de confiança</h2>
+  <ul>
+    <li>Leia o <code>SKILL.md</code> inteiro antes de instalar.</li>
+    <li>Procure comandos automáticos, permissões, rede, escrita em disco e chamadas a ferramentas externas.</li>
+    <li>Inspecione <code>scripts/</code> antes de executar qualquer coisa.</li>
+    <li>Verifique licença, manutenção, issues e commits recentes.</li>
+    <li>Confirme se a skill foi escrita para o seu cliente ou se precisa adaptação.</li>
+  </ul>
+</main>
+</body>
+</html>
