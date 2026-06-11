@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lição 0001: O que é CMSY/catch-MSY?</title>
+  <style>
+    :root { --ink: #172018; --muted: #586356; --green: #164732; --paper: #fbfaf5; --line: #d9decf; --blue: #eef6ff; --gold: #fff4d8; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Georgia, 'Times New Roman', serif; line-height: 1.58; }
+    main { max-width: 900px; margin: 0 auto; padding: 42px 22px 64px; }
+    header { border-bottom: 1px solid var(--line); margin-bottom: 28px; padding-bottom: 20px; }
+    .eyebrow { font: 700 0.78rem/1 system-ui, sans-serif; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+    h1, h2, h3 { font-family: system-ui, sans-serif; line-height: 1.15; color: var(--green); }
+    h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin: 0.3rem 0 0.5rem; }
+    h2 { margin-top: 2.1rem; font-size: 1.35rem; }
+    h3 { margin-top: 1.4rem; font-size: 1rem; }
+    p { max-width: 72ch; }
+    a { color: #245f8f; }
+    .card { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; box-shadow: 0 8px 28px rgba(20, 35, 25, 0.06); margin: 18px 0; }
+    .warning { background: var(--gold); border-left: 5px solid #ba7c16; }
+    .example { background: var(--blue); border-left: 5px solid #3973a3; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .mini { background: #f2f6ef; border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    code { background: #eee8dc; padding: 0.1rem 0.25rem; border-radius: 3px; }
+    button { font: 700 0.95rem system-ui, sans-serif; padding: 0.65rem 0.9rem; border-radius: 10px; border: 1px solid #9fb49f; background: white; cursor: pointer; margin: 0.25rem 0.25rem 0.25rem 0; }
+    button:hover { background: #edf5ea; }
+    .feedback { font-family: system-ui, sans-serif; font-weight: 700; margin-top: 0.8rem; min-height: 1.3rem; }
+    .ok { color: #17633a; }
+    .bad { color: #93431b; }
+    footer { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">Lição 0001 · Projeto da lagosta</div>
+    <h1>O que é CMSY/catch-MSY?</h1>
+    <p>Ao final desta lição, você deve conseguir explicar por que esse método aparece no projeto da lagosta e qual cuidado precisa acompanhar qualquer resultado gerado por ele.</p>
+  </header>
+
+  <section class="card example">
+    <h2>A intuição em uma frase</h2>
+    <p><strong>CMSY/catch-MSY tenta inferir pontos de referência de um estoque pesqueiro usando principalmente uma série histórica de captura e informações biológicas simples sobre a capacidade de recuperação da espécie.</strong></p>
+  </section>
+
+  <h2>O problema que o método tenta resolver</h2>
+  <p>Em uma avaliação ideal de estoque, você teria dados diretos de captura, esforço de pesca, biomassa, estrutura de tamanhos, idade, recrutamento e incerteza amostral. O projeto da lagosta parte de um cenário mais difícil: desde 2007, o Brasil não dispõe de um sistema nacional abrangente de estatísticas pesqueiras, então o projeto usa dados comerciais e institucionais como fontes indiretas.</p>
+  <p>É nesse tipo de lacuna que entram métodos para <strong>dados limitados</strong>. Eles não eliminam a falta de dados; eles tornam explícitas algumas suposições para produzir indicadores aproximados.</p>
+
+  <h2>O que significa MSY?</h2>
+  <p><strong>MSY</strong> vem de <em>Maximum Sustainable Yield</em>, ou rendimento máximo sustentável. A ideia é estimar o maior nível de captura média que um estoque poderia sustentar no longo prazo, dentro de um modelo simplificado de crescimento populacional.</p>
+  <div class="grid">
+    <div class="mini"><strong>Se a pesca é baixa demais</strong><br>O estoque pode ficar grande, mas parte do potencial produtivo não é aproveitada.</div>
+    <div class="mini"><strong>Se a pesca é alta demais</strong><br>O estoque pode cair e perder capacidade de reposição.</div>
+    <div class="mini"><strong>Perto do MSY</strong><br>O modelo procura um equilíbrio entre remoção e reposição.</div>
+  </div>
+
+  <h2>O que o CMSY/catch-MSY usa</h2>
+  <p>Segundo Froese et al. (2017), o método estima pontos de referência pesqueiros a partir de <strong>captura</strong> e <strong>resiliência</strong>. Em termos práticos, ele combina:</p>
+  <ul>
+    <li>uma série anual de captura;</li>
+    <li>informação biológica prévia, como a capacidade de crescimento ou recuperação da população;</li>
+    <li>suposições sobre o estado do estoque no começo e no fim da série;</li>
+    <li>um modelo simples de dinâmica de biomassa.</li>
+  </ul>
+
+  <section class="card warning">
+    <h2>O cuidado central no projeto da lagosta</h2>
+    <p>Exportação e ingresso nas empresas <strong>não são a mesma coisa que captura total</strong>. Esses dados podem ser afetados por preço internacional, demanda externa, logística, classificação de produto, mercado interno, fiscalização, defeso e cotas. Portanto, eles podem ajudar a interpretar padrões, mas não devem ser tratados automaticamente como medida direta da biomassa no mar.</p>
+  </section>
+
+  <h2>Como interpretar uma saída do método</h2>
+  <p>Uma leitura responsável seria: "dadas estas suposições e esta série usada como aproximação, o método sugere uma faixa plausível para pontos de referência".</p>
+  <p>Uma leitura perigosa seria: "o método provou exatamente quanto de lagosta existe no mar".</p>
+
+  <section class="card">
+    <h2>Teste rápido de recuperação</h2>
+    <p>Sem reler a seção acima: no projeto da lagosta, qual é a interpretação mais segura para dados de exportação usados em CMSY/catch-MSY?</p>
+    <button onclick="answer(false)">Medida direta da biomassa</button>
+    <button onclick="answer(true)">Proxy comercial com cautela</button>
+    <button onclick="answer(false)">Substituto perfeito da captura</button>
+    <div id="feedback" class="feedback"></div>
+  </section>
+
+  <h2>Próximo passo</h2>
+  <p>Na próxima lição, o passo natural é separar os cinco conceitos que costumam se misturar: <strong>captura</strong>, <strong>esforço</strong>, <strong>biomassa</strong>, <strong>abundância relativa</strong> e <strong>exportação</strong>. Essa distinção é essencial antes de qualquer implementação em R.</p>
+
+  <h2>Fonte principal</h2>
+  <p>Leia ou consulte a fonte primária: <a href="https://doi.org/10.1111/faf.12190">Froese et al. (2017), <em>Estimating fisheries reference points from catch and resilience</em></a>. Para o contexto local, mantenha aberto o <a href="../sources/projeto_13870.md">projeto 13870</a> e a <a href="../reference/0001-cmsy-catch-msy.html">referência rápida desta lição</a>.</p>
+
+  <footer>
+    Se algo ficou confuso, pergunte ao agente. Bons próximos pedidos: "me explique MSY com um gráfico mental", "qual é a diferença entre captura e biomassa?" ou "como isso vira código em R?".
+  </footer>
+</main>
+<script>
+  function answer(correct) {
+    const el = document.getElementById('feedback');
+    if (correct) {
+      el.textContent = 'Correto: no projeto, esses dados são úteis, mas precisam de cautela porque são uma proxy comercial.';
+      el.className = 'feedback ok';
+    } else {
+      el.textContent = 'Ainda não: exportação e ingresso nas empresas não equivalem automaticamente a biomassa ou captura total.';
+      el.className = 'feedback bad';
+    }
+  }
+</script>
+</body>
+</html>

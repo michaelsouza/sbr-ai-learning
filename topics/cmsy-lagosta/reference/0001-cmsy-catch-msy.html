@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Referência rápida: CMSY/catch-MSY</title>
+  <style>
+    body { font-family: Georgia, 'Times New Roman', serif; line-height: 1.55; color: #162018; max-width: 860px; margin: 40px auto; padding: 0 24px; background: #fbfaf6; }
+    h1, h2 { font-family: system-ui, sans-serif; line-height: 1.15; color: #0f3d2e; }
+    h1 { font-size: 2.1rem; border-bottom: 3px solid #c9d8c5; padding-bottom: 0.35rem; }
+    h2 { margin-top: 2rem; font-size: 1.15rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; background: white; }
+    th, td { border: 1px solid #d7ddd2; padding: 0.7rem; vertical-align: top; }
+    th { background: #edf3e9; text-align: left; }
+    .note { background: #eef6ff; border-left: 4px solid #3973a3; padding: 0.9rem 1rem; }
+    code { background: #eee8dc; padding: 0.1rem 0.25rem; border-radius: 3px; }
+    a { color: #245f8f; }
+  </style>
+</head>
+<body>
+  <h1>CMSY/catch-MSY em uma página</h1>
+
+  <p><strong>Ideia central:</strong> CMSY/catch-MSY é uma família de métodos para estimar pontos de referência pesqueiros quando quase só existe uma série histórica de captura e alguma informação sobre a resiliência da espécie.</p>
+
+  <div class="note">
+    No projeto da lagosta, o método deve ser visto como apoio interpretativo, não como avaliação completa de estoque. Dados de exportação e ingresso nas empresas podem carregar sinais da pescaria, mas também refletem preço, demanda, logística, mercado interno ausente e regras institucionais.
+  </div>
+
+  <h2>Vocabulário mínimo</h2>
+  <table>
+    <tr><th>Termo</th><th>Significado prático</th></tr>
+    <tr><td>Captura</td><td>Quantidade removida pela pesca em um período. No projeto, exportação/ingresso pode ser proxy imperfeito, não captura total real.</td></tr>
+    <tr><td>Biomassa</td><td>Tamanho estimado do estoque vivo no mar.</td></tr>
+    <tr><td>Resiliência</td><td>Capacidade da população crescer ou se recuperar. Entra como informação biológica prévia.</td></tr>
+    <tr><td>MSY</td><td>Maximum Sustainable Yield: maior captura média sustentável sob um modelo populacional simplificado.</td></tr>
+    <tr><td>Ponto de referência</td><td>Número usado para julgar estado ou pressão de pesca, como <code>B/BMSY</code> ou <code>F/FMSY</code>.</td></tr>
+  </table>
+
+  <h2>Entradas típicas</h2>
+  <ul>
+    <li>Série anual de captura.</li>
+    <li>Intervalos plausíveis para resiliência ou taxa de crescimento populacional.</li>
+    <li>Suposições sobre o estado inicial e final da biomassa.</li>
+  </ul>
+
+  <h2>Saídas típicas</h2>
+  <ul>
+    <li>Estimativas plausíveis de <code>MSY</code>.</li>
+    <li>Estimativas de biomassa relativa, como <code>B/BMSY</code>.</li>
+    <li>Indicadores de pressão de pesca, como <code>F/FMSY</code>.</li>
+    <li>Faixas de incerteza, que devem ser interpretadas com cautela.</li>
+  </ul>
+
+  <h2>Regra de cautela</h2>
+  <p>Se a entrada é uma proxy comercial, a interpretação deve dizer: "isto sugere um padrão compatível com mudança na disponibilidade relativa", não: "isto prova que a biomassa mudou".</p>
+
+  <p>Ver também: <a href="../lessons/0001-o-que-e-cmsy-catch-msy.html">Lição 0001: O que é CMSY/catch-MSY?</a></p>
+</body>
+</html>

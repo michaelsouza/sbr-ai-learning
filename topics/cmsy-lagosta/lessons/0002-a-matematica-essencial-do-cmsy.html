@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lição 0002: A matemática essencial do CMSY</title>
+  <style>
+    :root { --ink: #18211b; --muted: #5a655c; --green: #103f2d; --paper: #fbfaf4; --line: #d7ddcf; --blue: #edf6ff; --rose: #fff0e8; --chalk: #f6f1e6; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Georgia, 'Times New Roman', serif; line-height: 1.58; }
+    main { max-width: 930px; margin: 0 auto; padding: 42px 22px 70px; }
+    header { border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 28px; }
+    .eyebrow { font: 700 0.78rem/1 system-ui, sans-serif; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+    h1, h2, h3 { font-family: system-ui, sans-serif; line-height: 1.15; color: var(--green); }
+    h1 { font-size: clamp(2rem, 5vw, 3.25rem); margin: 0.35rem 0 0.55rem; }
+    h2 { margin-top: 2.2rem; font-size: 1.35rem; }
+    h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+    p { max-width: 76ch; }
+    a { color: #245f8f; }
+    .card { background: white; border: 1px solid var(--line); border-radius: 15px; padding: 18px 20px; margin: 18px 0; box-shadow: 0 8px 28px rgba(20, 35, 25, 0.06); }
+    .equation { font: 1.15rem/1.5 Georgia, 'Times New Roman', serif; background: var(--chalk); border: 1px solid #ded3bd; border-radius: 12px; padding: 14px 16px; overflow-x: auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .mini { background: #f2f6ef; border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    .warn { background: var(--rose); border-left: 5px solid #b4683c; }
+    .example { background: var(--blue); border-left: 5px solid #3973a3; }
+    code { background: #eee8dc; padding: 0.1rem 0.25rem; border-radius: 3px; }
+    button { font: 700 0.95rem system-ui, sans-serif; padding: 0.65rem 0.9rem; border-radius: 10px; border: 1px solid #9fb49f; background: white; cursor: pointer; margin: 0.25rem 0.25rem 0.25rem 0; }
+    button:hover { background: #edf5ea; }
+    .feedback { font-family: system-ui, sans-serif; font-weight: 700; margin-top: 0.8rem; min-height: 1.3rem; }
+    .ok { color: #17633a; }
+    .bad { color: #93431b; }
+    footer { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">Lição 0002 · Matemática do CMSY</div>
+    <h1>A matemática essencial do CMSY</h1>
+    <p>Esta lição mostra o esqueleto matemático do CMSY: como uma série de capturas, combinada com hipóteses sobre produtividade e tamanho do estoque, vira uma trajetória plausível de biomassa.</p>
+  </header>
+
+  <section class="card example">
+    <h2>O mapa mental</h2>
+    <p>CMSY pergunta: <strong>quais combinações de produtividade <code>r</code> e tamanho não explorado <code>k</code> conseguiriam gerar uma trajetória de biomassa compatível com as capturas observadas e com o conhecimento prévio sobre o estado do estoque?</strong></p>
+  </section>
+
+  <h2>1. A equação de biomassa</h2>
+  <p>O ponto de partida é o modelo de produção de Schaefer, apresentado por Froese et al. na Equação 1 da fonte local.</p>
+  <div class="equation">B<sub>t+1</sub> = B<sub>t</sub> + r (1 - B<sub>t</sub> / k) B<sub>t</sub> - C<sub>t</sub></div>
+  <p>Leia a equação como uma contabilidade anual:</p>
+  <div class="grid">
+    <div class="mini"><h3>B<sub>t</sub></h3>Biomassa no começo do ano.</div>
+    <div class="mini"><h3>r (1 - B<sub>t</sub>/k) B<sub>t</sub></h3>Crescimento líquido do estoque durante o ano.</div>
+    <div class="mini"><h3>C<sub>t</sub></h3>Captura removida pela pesca.</div>
+    <div class="mini"><h3>B<sub>t+1</sub></h3>Biomassa que sobra para o próximo ano.</div>
+  </div>
+
+  <h2>2. O papel de <code>r</code> e <code>k</code></h2>
+  <p><code>r</code> é a taxa máxima intrínseca de crescimento populacional. Em linguagem simples: quão rapidamente o estoque pode se recuperar sob boas condições.</p>
+  <p><code>k</code> é a biomassa não explorada, ou capacidade de suporte. Em linguagem simples: o tamanho aproximado que o estoque teria sem pesca, dentro do modelo.</p>
+  <p>O CMSY não conhece esses valores diretamente. Ele sorteia muitos pares possíveis <code>r-k</code> dentro de faixas plausíveis e testa quais sobrevivem aos critérios.</p>
+
+  <h2>3. De <code>r</code> e <code>k</code> para MSY</h2>
+  <p>No modelo de Schaefer, os pontos de referência principais vêm de relações simples:</p>
+  <div class="equation">MSY = r k / 4</div>
+  <div class="equation">B<sub>MSY</sub> = 0.5 k</div>
+  <div class="equation">F<sub>MSY</sub> = 0.5 r</div>
+  <p>A intuição é: o rendimento sustentável máximo ocorre no meio da capacidade de suporte do estoque, onde o crescimento líquido é maior.</p>
+
+  <h2>4. Como o CMSY filtra pares viáveis</h2>
+  <p>Para cada par sorteado de <code>r</code> e <code>k</code>, o método calcula a trajetória anual de biomassa usando a equação de Schaefer. O par é descartado se produzir uma história biologicamente incompatível.</p>
+  <div class="card warn">
+    <h3>Um par <code>r-k</code> é descartado quando:</h3>
+    <ul>
+      <li>a biomassa prevista cai abaixo de um limite mínimo, como <code>0.01 k</code>;</li>
+      <li>a biomassa prevista fica fora da faixa prévia esperada no ano final;</li>
+      <li>a biomassa prevista fica fora de uma faixa prévia intermediária, quando essa informação existe.</li>
+    </ul>
+  </div>
+  <p>Os pares que restam são os <strong>pares viáveis</strong>. Eles formam, em escala logarítmica, a nuvem triangular descrita por Froese et al.</p>
+
+  <h2>5. Por que aparece um triângulo?</h2>
+  <p>A mesma série de capturas pode ser explicada por histórias diferentes. Uma população grande com baixa produtividade pode sustentar certos níveis de captura. Uma população menor precisaria de produtividade maior para sustentar capturas parecidas.</p>
+  <p>Por isso, os pares <code>r-k</code> viáveis não formam um ponto único. Eles formam uma região de possibilidades. O CMSY procura uma região provável perto da ponta do triângulo, em vez de simplesmente escolher o centro da nuvem.</p>
+
+  <h2>6. A correção quando a biomassa fica muito baixa</h2>
+  <p>Froese et al. modificam o modelo quando <code>B/k &lt; 0.25</code>, porque estoques muito reduzidos tendem a ter recrutamento menor. A versão simplificada multiplica a produção por um fator que diminui conforme a biomassa se aproxima de zero.</p>
+  <div class="equation">B<sub>t+1</sub> = B<sub>t</sub> + 4(B<sub>t</sub>/k) r (1 - B<sub>t</sub>/k) B<sub>t</sub> - C<sub>t</sub>, quando B<sub>t</sub>/k &lt; 0.25</div>
+  <p>Intuição: se o estoque está muito baixo, o modelo reduz a capacidade de recuperação em vez de assumir que a produtividade continua alta perto de zero.</p>
+
+  <section class="card warn">
+    <h2>Aplicação ao projeto da lagosta</h2>
+    <p>Para a lagosta, o ponto matemático mais delicado é a entrada <code>C<sub>t</sub></code>. O CMSY espera captura anual. Se usarmos exportação ou ingresso nas empresas como aproximação, precisamos declarar que a série é uma proxy comercial, sujeita a preço, demanda, logística, defeso, mercado interno e rastreabilidade.</p>
+  </section>
+
+  <section class="card">
+    <h2>Teste de recuperação</h2>
+    <p>Responda sem reler. As perguntas exigem usar a equação, não apenas reconhecer termos.</p>
+
+    <h3>1. Se <code>r</code> aumenta e <code>k</code> fica constante, o que acontece com <code>MSY = r k / 4</code>?</h3>
+    <button onclick="answer(1, false)">Diminui na mesma proporção</button>
+    <button onclick="answer(1, true)">Aumenta na mesma proporção</button>
+    <button onclick="answer(1, false)">Permanece exatamente constante</button>
+    <div id="feedback-1" class="feedback"></div>
+
+    <h3>2. Um par <code>r-k</code> gera biomassa final fora da faixa prévia definida para o último ano. O que o CMSY faz com esse par?</h3>
+    <button onclick="answer(2, false)">Aceita com menor peso</button>
+    <button onclick="answer(2, false)">Corrige usando CPUE</button>
+    <button onclick="answer(2, true)">Descarta como inviável</button>
+    <div id="feedback-2" class="feedback"></div>
+
+    <h3>3. Por que a equação muda quando <code>B/k &lt; 0.25</code>?</h3>
+    <button onclick="answer(3, true)">Para reduzir recrutamento esperado</button>
+    <button onclick="answer(3, false)">Para ignorar capturas recentes</button>
+    <button onclick="answer(3, false)">Para eliminar incerteza prévia</button>
+    <div id="feedback-3" class="feedback"></div>
+  </section>
+
+  <h2>Fonte principal</h2>
+  <p>Use a fonte local <a href="../sources/froese2016estimating.md">Froese et al. (2016/2017)</a>, especialmente as linhas sobre descrição geral do método, Equações 1 e 2, limites de <code>k</code>, pares viáveis <code>r-k</code> e interpretação do triângulo CMSY.</p>
+  <p>Referência de apoio: <a href="../reference/0002-matematica-cmsy.html">Matemática do CMSY em uma página</a>.</p>
+
+  <footer>
+    Se quiser continuar, peça: "me mostre um exemplo numérico simples com r, k e captura". Esse é o próximo passo natural antes de código em R.
+  </footer>
+</main>
+<script>
+  const feedback = {
+    1: {
+      ok: 'Correto: mantendo k constante, MSY cresce proporcionalmente a r.',
+      bad: 'Ainda não: em MSY = r k / 4, se k não muda, MSY acompanha r.'
+    },
+    2: {
+      ok: 'Correto: o par é descartado porque não respeita a restrição prévia de biomassa.',
+      bad: 'Ainda não: no CMSY, pares que violam a faixa prévia final não são mantidos.'
+    },
+    3: {
+      ok: 'Correto: abaixo de 0.25 k, o modelo reduz a produção por recrutamento comprometido.',
+      bad: 'Ainda não: a mudança representa menor recrutamento quando a biomassa está muito baixa.'
+    }
+  };
+
+  function answer(question, correct) {
+    const el = document.getElementById(`feedback-${question}`);
+    el.textContent = correct ? feedback[question].ok : feedback[question].bad;
+    el.className = correct ? 'feedback ok' : 'feedback bad';
+  }
+</script>
+</body>
+</html>
