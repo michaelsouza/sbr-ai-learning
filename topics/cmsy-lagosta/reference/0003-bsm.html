@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Referência rápida: BSM</title>
+  <style>
+    body { font-family: Georgia, 'Times New Roman', serif; line-height: 1.55; color: #162018; max-width: 880px; margin: 40px auto; padding: 0 24px; background: #fbfaf6; }
+    h1, h2 { font-family: system-ui, sans-serif; line-height: 1.15; color: #0f3d2e; }
+    h1 { font-size: 2.1rem; border-bottom: 3px solid #c9d8c5; padding-bottom: 0.35rem; }
+    h2 { margin-top: 2rem; font-size: 1.15rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; background: white; }
+    th, td { border: 1px solid #d7ddd2; padding: 0.7rem; vertical-align: top; }
+    th { background: #edf3e9; text-align: left; }
+    .eq { background: #f4efe3; border: 1px solid #ded3bd; border-radius: 10px; padding: 0.75rem 0.9rem; margin: 0.8rem 0; overflow-x: auto; }
+    .note { background: #eef6ff; border-left: 4px solid #3973a3; padding: 0.9rem 1rem; }
+    code { background: #eee8dc; padding: 0.1rem 0.25rem; border-radius: 3px; }
+    a { color: #245f8f; }
+  </style>
+</head>
+<body>
+  <h1>BSM em uma página</h1>
+
+  <p><strong>BSM</strong> significa <em>Bayesian Schaefer Model</em>: uma implementação bayesiana em espaço de estados do modelo de produção de Schaefer.</p>
+
+  <h2>Modelo base</h2>
+  <div class="eq">B<sub>t+1</sub> = B<sub>t</sub> + r(1 - B<sub>t</sub>/k)B<sub>t</sub> - C<sub>t</sub></div>
+
+  <h2>Entradas típicas</h2>
+  <ul>
+    <li>Captura anual.</li>
+    <li>Biomassa observada ou índice de abundância, como CPUE.</li>
+    <li>Priors para <code>r</code>, <code>k</code>, biomassa e, quando usa CPUE, catchability <code>q</code>.</li>
+  </ul>
+
+  <h2>Saídas típicas</h2>
+  <table>
+    <tr><th>Saída</th><th>Interpretação</th></tr>
+    <tr><td><code>r</code></td><td>Produtividade máxima do estoque.</td></tr>
+    <tr><td><code>k</code></td><td>Biomassa não explorada ou capacidade de suporte.</td></tr>
+    <tr><td><code>MSY</code></td><td>Rendimento máximo sustentável, calculado como <code>r k / 4</code>.</td></tr>
+    <tr><td><code>CPUE</code></td><td>Captura por unidade de esforço, como kg por dia de pesca ou captura por armadilha. É usada como índice de abundância relativa quando o esforço é comparável.</td></tr>
+    <tr><td><code>q</code></td><td>Coeficiente que relaciona CPUE e biomassa: <code>CPUE ≈ qB</code>.</td></tr>
+    <tr><td>Biomassa anual</td><td>Trajetória estimada de biomassa, com incerteza.</td></tr>
+  </table>
+
+  <h2>Diferença para CMSY</h2>
+  <p>CMSY é voltado a dados limitados e pode operar sem biomassa ou CPUE. BSM precisa de captura e algum dado de abundância, como biomassa ou CPUE; por isso, Froese et al. usam BSM como comparação e benchmark para avaliar o CMSY.</p>
+
+  <div class="note">
+    No projeto da lagosta, BSM só se torna diretamente aplicável se houver uma série confiável de abundância, biomassa ou CPUE. Exportação e ingresso nas empresas, sozinhos, aproximam captura/comércio, não abundância observada.
+  </div>
+
+  <p>Ver também: <a href="../lessons/0003-o-que-e-bsm.html">Lição 0003: O que é BSM?</a> e <a href="../sources/froese2016estimating.md">Froese et al. em fonte local</a></p>
+</body>
+</html>

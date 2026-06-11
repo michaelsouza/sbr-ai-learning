@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lição 0003: O que é BSM?</title>
+  <style>
+    :root { --ink: #172018; --muted: #586356; --green: #164732; --paper: #fbfaf5; --line: #d9decf; --blue: #eef6ff; --gold: #fff4d8; --chalk: #f6f1e6; --rose: #fff0e8; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Georgia, 'Times New Roman', serif; line-height: 1.58; }
+    main { max-width: 930px; margin: 0 auto; padding: 42px 22px 70px; }
+    header { border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 28px; }
+    .eyebrow { font: 700 0.78rem/1 system-ui, sans-serif; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+    h1, h2, h3 { font-family: system-ui, sans-serif; line-height: 1.15; color: var(--green); }
+    h1 { font-size: clamp(2rem, 5vw, 3.25rem); margin: 0.35rem 0 0.55rem; }
+    h2 { margin-top: 2.2rem; font-size: 1.35rem; }
+    h3 { margin: 1.15rem 0 0.4rem; font-size: 1rem; }
+    p { max-width: 76ch; }
+    a { color: #245f8f; }
+    .card { background: white; border: 1px solid var(--line); border-radius: 15px; padding: 18px 20px; margin: 18px 0; box-shadow: 0 8px 28px rgba(20, 35, 25, 0.06); }
+    .example { background: var(--blue); border-left: 5px solid #3973a3; }
+    .warn { background: var(--gold); border-left: 5px solid #ba7c16; }
+    .danger { background: var(--rose); border-left: 5px solid #b4683c; }
+    .equation { font: 1.15rem/1.5 Georgia, 'Times New Roman', serif; background: var(--chalk); border: 1px solid #ded3bd; border-radius: 12px; padding: 14px 16px; overflow-x: auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .mini { background: #f2f6ef; border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    code { background: #eee8dc; padding: 0.1rem 0.25rem; border-radius: 3px; }
+    button { font: 700 0.95rem system-ui, sans-serif; padding: 0.65rem 0.9rem; border-radius: 10px; border: 1px solid #9fb49f; background: white; cursor: pointer; margin: 0.25rem 0.25rem 0.25rem 0; }
+    button:hover { background: #edf5ea; }
+    .feedback { font-family: system-ui, sans-serif; font-weight: 700; margin-top: 0.8rem; min-height: 1.3rem; }
+    .ok { color: #17633a; }
+    .bad { color: #93431b; }
+    footer { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">Lição 0003 · CMSY e BSM</div>
+    <h1>O que é BSM?</h1>
+    <p>Ao final desta lição, você deve conseguir explicar o que o BSM acrescenta em relação ao CMSY e por que Froese et al. o usam como comparação.</p>
+  </header>
+
+  <section class="card example">
+    <h2>A intuição em uma frase</h2>
+    <p><strong>BSM é um modelo bayesiano de Schaefer que estima parâmetros do estoque usando captura junto com uma série observada de biomassa ou abundância, como CPUE.</strong></p>
+  </section>
+
+  <h2>Decodificando o nome</h2>
+  <div class="grid">
+    <div class="mini"><h3>Bayesian</h3>Usa priors e dados para gerar distribuições posteriores dos parâmetros, não apenas um valor pontual.</div>
+    <div class="mini"><h3>Schaefer</h3>Usa o modelo de produção de Schaefer, o mesmo esqueleto matemático já visto nas lições anteriores.</div>
+    <div class="mini"><h3>Model</h3>É um modelo estatístico ajustado aos dados, não só um filtro Monte Carlo de pares viáveis.</div>
+  </div>
+
+  <h2>O esqueleto matemático é familiar</h2>
+  <p>Froese et al. apresentam o BSM como uma implementação bayesiana em espaço de estados do modelo de Schaefer. A dinâmica básica continua sendo:</p>
+  <div class="equation">B<sub>t+1</sub> = B<sub>t</sub> + r(1 - B<sub>t</sub>/k)B<sub>t</sub> - C<sub>t</sub></div>
+  <p>Ou seja: biomassa futura é biomassa atual, mais produção excedente, menos captura.</p>
+
+  <h2>O que o BSM usa que o CMSY não usa?</h2>
+  <p>O CMSY foi desenhado para funcionar quando não há série confiável de abundância. Já o BSM precisa de mais informação: captura e biomassa observada, ou captura e CPUE.</p>
+  <div class="grid">
+    <div class="mini"><h3>CMSY</h3>Captura, resiliência e priors qualitativos de biomassa.</div>
+    <div class="mini"><h3>BSM</h3>Captura mais biomassa observada ou CPUE, além de priors.</div>
+  </div>
+
+  <section class="card warn">
+    <h2>Por que “espaço de estados” importa?</h2>
+    <p>Um modelo em espaço de estados separa duas coisas: a dinâmica real, mas não observada, da biomassa; e os dados observados, que têm erro de medição. Froese et al. destacam que isso permite lidar com erro de processo e erro de observação.</p>
+  </section>
+
+  <h2>O que é CPUE?</h2>
+  <p><strong>CPUE</strong> significa <em>catch per unit effort</em>, ou captura por unidade de esforço. É uma medida como “kg por dia de pesca”, “número de indivíduos por armadilha” ou “captura por viagem padronizada”.</p>
+  <p>A ideia é que, se o esforço for comparável ao longo do tempo, uma CPUE maior pode indicar maior abundância relativa. Mas isso exige cautela: mudanças em tecnologia, área pescada, comportamento dos pescadores ou regras de manejo podem alterar a CPUE sem que a biomassa tenha mudado na mesma proporção.</p>
+
+  <h2>O papel do <code>q</code> quando há CPUE</h2>
+  <p>Quando o dado de abundância é CPUE, o BSM precisa relacionar CPUE com biomassa. Essa ponte é o coeficiente de capturabilidade <code>q</code>:</p>
+  <div class="equation">CPUE<sub>t</sub> ≈ q B<sub>t</sub></div>
+  <p>Intuição: a CPUE é tratada como um índice proporcional à biomassa disponível, mas essa proporcionalidade precisa ser estimada.</p>
+
+  <h2>Por que Froese et al. comparam CMSY com BSM?</h2>
+  <p>Porque o BSM usa mais dados. Quando há biomassa ou CPUE, ele serve como referência para avaliar se o CMSY, mesmo com menos informação, produz estimativas semelhantes de <code>r</code>, <code>k</code> e <code>MSY</code>.</p>
+
+  <section class="card danger">
+    <h2>Cuidado no projeto da lagosta</h2>
+    <p>Se só temos exportação ou ingresso nas empresas, ainda não temos o tipo de série de abundância que o BSM espera. Esses dados podem aproximar captura/comércio, mas não são CPUE nem biomassa observada. Para usar BSM com mais segurança, precisaríamos de uma série de biomassa, CPUE ou outro índice de abundância defensável.</p>
+  </section>
+
+  <section class="card">
+    <h2>Teste de recuperação</h2>
+    <p>Escolha a melhor resposta. Foque na diferença entre o que o CMSY consegue fazer com poucos dados e o que o BSM exige.</p>
+
+    <h3>1. Qual entrada distingue mais diretamente o BSM do CMSY?</h3>
+    <button onclick="answer(1, true)">Abundância observada</button>
+    <button onclick="answer(1, false)">Preço internacional</button>
+    <button onclick="answer(1, false)">Produto exportado</button>
+    <div id="feedback-1" class="feedback"></div>
+
+    <h3>2. Em um modelo em espaço de estados, que separação é central?</h3>
+    <button onclick="answer(2, false)">Preço e demanda</button>
+    <button onclick="answer(2, true)">Processo e observação</button>
+    <button onclick="answer(2, false)">Espécie e produto</button>
+    <div id="feedback-2" class="feedback"></div>
+
+    <h3>3. Quando o BSM usa CPUE, qual parâmetro liga CPUE à biomassa?</h3>
+    <button onclick="answer(3, false)">Taxa r</button>
+    <button onclick="answer(3, false)">Capacidade k</button>
+    <button onclick="answer(3, true)">Capturabilidade q</button>
+    <div id="feedback-3" class="feedback"></div>
+  </section>
+
+  <h2>Fonte principal</h2>
+  <p>Use a fonte local <a href="../sources/froese2016estimating.md">Froese et al. (2016/2017)</a>, especialmente os trechos sobre BSM como implementação bayesiana em espaço de estados, uso de captura com biomassa ou CPUE, catchability <code>q</code> e comparação entre CMSY e BSM.</p>
+  <p>Referência de apoio: <a href="../reference/0003-bsm.html">BSM em uma página</a>.</p>
+
+  <footer>
+    Se quiser continuar, peça: “compare CMSY e BSM em uma tabela” ou “me explique CPUE e catchability q com um exemplo numérico”.
+  </footer>
+</main>
+<script>
+  const feedback = {
+    1: {
+      ok: 'Correto: o BSM usa captura mais biomassa observada ou CPUE, enquanto o CMSY pode operar sem essa série.',
+      bad: 'Ainda não: a diferença central é a presença de biomassa observada ou CPUE, não variáveis comerciais.'
+    },
+    2: {
+      ok: 'Correto: o state-space separa dinâmica real do estoque e erro nos dados observados.',
+      bad: 'Ainda não: o ponto do state-space é separar processo biológico e observação com erro.'
+    },
+    3: {
+      ok: 'Correto: q é a capturabilidade que transforma CPUE em índice proporcional à biomassa.',
+      bad: 'Ainda não: r e k são parâmetros populacionais; q liga CPUE à biomassa.'
+    }
+  };
+
+  function answer(question, correct) {
+    const el = document.getElementById(`feedback-${question}`);
+    el.textContent = correct ? feedback[question].ok : feedback[question].bad;
+    el.className = correct ? 'feedback ok' : 'feedback bad';
+  }
+</script>
+</body>
+</html>

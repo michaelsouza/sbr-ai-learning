@@ -5,7 +5,7 @@
 - [Article: Froese et al. (2017), "Estimating fisheries reference points from catch and resilience"](https://doi.org/10.1111/faf.12190)
   Fonte primária do método citado no projeto. Use para entender a lógica de estimar pontos de referência pesqueiros a partir de captura e resiliência.
 - [Local source: Froese et al. (2016/2017), "Estimating fisheries reference points from catch and resilience"](sources/froese2016estimating.md)
-  Versão local em Markdown da fonte primária. Use para citar trechos específicos da matemática do CMSY, especialmente o modelo de Schaefer, os pares viáveis `r-k`, os priors de biomassa e a regra `MSY = r k / 4`.
+  Versão local em Markdown da fonte primária. Use para citar trechos específicos da matemática do CMSY e do BSM, especialmente o modelo de Schaefer, pares viáveis `r-k`, priors, CPUE, catchability `q`, erros de processo/observação e a regra `MSY = r k / 4`.
 - [R package: fishmethods on CRAN](https://CRAN.R-project.org/package=fishmethods)
   Pacote de R citado no projeto como apoio operacional para métodos de ciência pesqueira e avaliação de estoques.
 - [Projeto 13870: Aprendizado Estatístico aplicado ao Comércio Internacional de Lagosta](sources/projeto_13870.md)
