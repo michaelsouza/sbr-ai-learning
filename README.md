@@ -7,3 +7,4 @@ Cada tema vive em `topics/<slug>/` e funciona como um workspace independente da 
 ## Temas
 
 - `topics/cmsy-lagosta/`: CMSY/catch-MSY aplicado ao projeto de comércio internacional de lagosta.
+- `topics/avaliacao-projetos/`: escrita de bons pareceres para avaliação de projetos.
